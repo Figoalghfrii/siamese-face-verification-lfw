@@ -1,13 +1,23 @@
 import cv2
 import torch
 from torch.utils.data import Dataset
+import torchvision.transforms as T
 
 
 class LFWDataset(Dataset):
-
-    def __init__(self, pairs):
+    def __init__(self, pairs, augment=False):
         self.pairs = pairs
-        self.cache = {}  # Caching di RAM untuk menyimpan gambar yang sudah di-resize
+        self.cache = {}
+        self.augment = augment
+        self.normalize = T.Normalize(
+            mean=[0.485, 0.456, 0.406],
+            std=[0.229, 0.224, 0.225]
+        )
+        if augment:
+            self.aug_transform = T.Compose([
+                T.RandomHorizontalFlip(p=0.5),
+                T.ColorJitter(brightness=0.2, contrast=0.2),
+            ])
 
     def __len__(self):
         return len(self.pairs)
@@ -38,9 +48,15 @@ class LFWDataset(Dataset):
             img_b_np = cv2.resize(img_b_np, (224, 224))
             self.cache[image_b_path] = img_b_np
 
-        # Konversi ke PyTorch Tensor Float dan normalisasi ke [0, 1]
+        # Konversi ke PyTorch tensor dan normalisasi
         image_a = torch.tensor(img_a_np).permute(2, 0, 1).float() / 255.0
         image_b = torch.tensor(img_b_np).permute(2, 0, 1).float() / 255.0
+
+        if self.augment:
+            image_a = self.aug_transform(image_a)
+            image_b = self.aug_transform(image_b)
+        image_a = self.normalize(image_a)
+        image_b = self.normalize(image_b)
 
         label = torch.tensor(label).float()
 

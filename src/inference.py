@@ -5,8 +5,15 @@ sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 import cv2
 import torch
 import torch.nn.functional as F
+import torchvision.transforms as T
 
 from model import FaceEmbeddingModel
+
+# Parameter normalisasi standar ImageNet
+normalize = T.Normalize(
+    mean=[0.485, 0.456, 0.406],
+    std=[0.229, 0.224, 0.225]
+)
 
 # Device configuration
 
@@ -57,6 +64,9 @@ def preprocess_image(path):
         0,
         1
     )
+
+    # Terapkan normalisasi yang sama dengan dataset latih
+    image = normalize(image)
 
     image = image.unsqueeze(0)
 

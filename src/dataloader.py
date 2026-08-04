@@ -24,7 +24,7 @@ with open("pairs/test_pairs.pkl", "rb") as f:
 # val_pairs = val_pairs[:1000]
 # test_pairs = test_pairs[:1000]
 
-train_dataset = LFWDataset(train_pairs)
+train_dataset = LFWDataset(train_pairs, augment=True)
 val_dataset = LFWDataset(val_pairs)
 test_dataset = LFWDataset(test_pairs)
 

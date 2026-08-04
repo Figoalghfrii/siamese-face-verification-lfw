@@ -51,7 +51,7 @@ def main():
 
     # Parameter pelatihan
 
-    EPOCHS = 15
+    EPOCHS = 10
 
     best_val_loss = float("inf")
 

@@ -20,6 +20,10 @@ Melatih seluruh parameter ResNet18 dengan data wajah yang sedikit akan merusak f
 Tanpa pembatasan, panjang vektor embedding wajah dapat membesar tanpa batas selama latihan, membuat fungsi Contrastive Loss tidak stabil.
 * **Solusi:** Menerapkan normalisasi L2 pada output embedding sehingga semua wajah dipetakan ke dalam bola unit (panjang vektor = 1.0). Ini membuat konvergensi loss menjadi jauh lebih konsisten.
 
+### 4. Data Augmentation & Normalisasi ImageNet
+Melatih model AI pada dataset kecil berisiko tinggi membuat model hanya menghafal gambar tertentu (*overfitting*).
+* **Solusi:** Menerapkan teknik manipulasi gambar acak (*horizontal flip* & *color jitter*) pada data training. Data juga dinormalisasi menggunakan statistik `mean` & `std` dari ImageNet agar selaras dengan kemampuan ekstraksi fitur visual bawaan pabrik ResNet18.
+
 ---
 
 ## Struktur Direktori
@@ -64,7 +68,7 @@ python src/prepare_dataset.py
 ```
 
 ### 3. Pelatihan Model
-Jalankan training model selama 15 epoch:
+Jalankan training model selama 10 epoch:
 ```bash
 python src/train.py
 ```
@@ -83,15 +87,16 @@ python -m streamlit run app.py
 
 ---
 
-## Hasil Evaluasi Model (15 Epochs)
+## Hasil Evaluasi Model (10 Epochs)
 
-*Catatan: Selama training 15 epoch, checkpoint model terbaik otomatis terselamatkan pada **Epoch 5** (Val Loss terendah: `0.1723`) untuk menghindari overfitting.*
+*Catatan: Selama training 10 epoch dengan Augmentasi & Normalisasi, checkpoint model terbaik otomatis terselamatkan pada **Epoch 6** (Val Loss terendah: `0.1680`) untuk menghindari overfitting.*
 
-Berikut perbandingan performa model sebelum dan sesudah optimasi transfer learning serta pembersihan dataset:
+Berikut perbandingan performa model sebelum dan sesudah optimasi transfer learning, pembersihan dataset, data augmentasi, serta normalisasi ImageNet:
 
 | Metrik | Sebelum Optimasi | Setelah Optimasi | Perubahan |
 | :--- | :---: | :---: | :---: |
-| **Accuracy** | 68.10% | **77.40%** | **+9.30%** 📈 |
-| **ROC-AUC** | 74.74% | **85.46%** | **+10.72%** 📈 |
-| **EER (Error Rate)** | 31.29% | **22.30%** | **-8.99%** 📉 |
-| **Optimal Threshold** | 0.6364 | **0.5354** | Lebih Seimbang |
+| **Accuracy** | 68.10% | **78.23%** | **+10.13%** 📈 |
+| **Precision** | 63.07% | **81.83%** | **+18.76%** 🚀 |
+| **ROC-AUC** | 74.74% | **86.34%** | **+11.60%** 📈 |
+| **EER (Error Rate)** | 31.29% | **22.17%** | **-9.12%** 📉 |
+| **Optimal Threshold** | 0.6364 | **0.4545** | Lebih Seimbang |
