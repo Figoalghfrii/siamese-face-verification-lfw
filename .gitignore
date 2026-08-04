@@ -42,7 +42,6 @@ env/
 data/
 data_filtered/
 pairs/
-best_model.pth
 *.pkl
 
 # Editor temp files
