@@ -1,6 +1,6 @@
 torch
 torchvision
 streamlit
-opencv-python
+opencv-python-headless
 scikit-learn
 numpy
