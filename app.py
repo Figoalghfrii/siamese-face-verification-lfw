@@ -239,7 +239,7 @@ if uploaded_a and uploaded_b:
         score = verify(path_a, path_b)
         
         # Ambang batas optimal dari hasil evaluasi 15 epoch
-        threshold = 0.5354
+        threshold = 0.5152
         
         # Konversi skor ke bentuk persentase untuk bar
         score_percent = min(max(int(score * 100), 0), 100)

@@ -19,9 +19,10 @@ with open("pairs/test_pairs.pkl", "rb") as f:
 
 # Inisialisasi LFWDataset
 
-train_pairs = train_pairs[:5000]
-val_pairs = val_pairs[:1000]
-test_pairs = test_pairs[:1000]
+# Opsi untuk membatasi jumlah pasangan untuk pengujian cepat
+# train_pairs = train_pairs[:5000]
+# val_pairs = val_pairs[:1000]
+# test_pairs = test_pairs[:1000]
 
 train_dataset = LFWDataset(train_pairs)
 val_dataset = LFWDataset(val_pairs)
